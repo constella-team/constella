@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  constella-api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: constella-api
+    ports:
+      - "8100:8100"
+    environment:
+      - PLEX_URL=${PLEX_URL}
+      - PLEX_TOKEN=${PLEX_TOKEN}
+      - TMDB_API_KEY=${TMDB_API_KEY}
+      - ENVIRONMENT=production
+    volumes:
+      - ./backend/app:/app/app:ro
+      - ./backend/config:/app/config
+      - ./backend/assets:/app/assets
+      - ./backend/logs:/app/logs
+    networks:
+      - constella-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8100/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  constella-network:
+    driver: bridge

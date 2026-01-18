@@ -1,0 +1,37 @@
+# FastAPI Core
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# Plex Integration
+PlexAPI==4.15.13
+
+# YAML Processing
+PyYAML==6.0.1
+jsonschema==4.20.0
+
+# Database & Caching
+aiofiles==23.2.1
+python-dotenv==1.0.0
+
+# External APIs
+requests==2.31.0
+httpx==0.26.0
+
+# Task Scheduling
+APScheduler==3.10.4
+
+# Validation
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Authentication & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+
+# Development
+pytest==7.4.4
+pytest-asyncio==0.23.3
+black==23.12.1
+ruff==0.1.11
